@@ -1,2 +1,10 @@
 # PyCharm
 .idea
+
+# Python
+__pycache__/
+
+# Release assets, published via GitHub Releases
+/database.tar.gz
+/database.tar.gz.sha256
+/index.csv
