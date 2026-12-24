@@ -12,6 +12,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- The release workflow only prepares the draft, publishing it is a manual step.
+
 ### Removed
 
 ### Fixed

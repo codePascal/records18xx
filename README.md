@@ -91,6 +91,6 @@ Publishing a release
 3. Create a [new release](https://github.com/codePascal/records18xx/releases/new)
    with a new tag, attach `database.tar.gz` and save it as **draft**.
 4. Run the [Release workflow](https://github.com/codePascal/records18xx/actions/workflows/release.yml)
-   with that tag. It checks the tarball and the badges, attaches the index and
-   the checksum and publishes the release. If a check fails, the release remains
-   a draft.
+   with that tag. It checks the tarball and the badges and attaches the index
+   and the checksum. Do not publish the release if a check fails.
+5. Publish the draft. This creates the tag and requires admin rights.
