@@ -20,6 +20,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Transcripts of 1846 and 1882.
+- More transcripts of 1817, 1830 and 1889.
 - Index and checksum of the database with each release.
 - Check of the database before a release, e.g., for misnamed or empty files.
 - Workflows to run the tests and to publish a release.
