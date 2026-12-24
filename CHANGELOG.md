@@ -16,7 +16,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
-## [2.0.0] - yyyy-mm-dd
+## [2.0.0] - 2026-12-24
 
 ### Added
 
