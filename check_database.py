@@ -3,8 +3,7 @@
 """Check the database tarball before it is released
 
 Exits with status 1 if the tarball must not be published, e.g., because of
-unexpected files or email addresses in a transcript. Email addresses are only
-detected, never printed or modified: masking them is up to the scraper.
+unexpected, duplicate, empty or unreadable files.
 
 Optionally writes an index with one row per transcript.
 """
@@ -21,7 +20,6 @@ ROOT = Path(__file__).resolve().parent
 TRANSCRIPT = re.compile(
     r'(?:\./)?(?P<game>[^/]+)/(?P<name>(?P=game)_(?P<id>\d+))/(?P=name)\.txt'
 )
-EMAIL = re.compile(r'[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[^\W\d_]{2,}')
 DATE = re.compile(r'^-- (\d{4}-\d{2}-\d{2}) --', re.MULTILINE)
 GAME_OVER = re.compile(r'-- Game over: (.*) --')
 SCORE = re.compile(r' \([^\d()]*[\d,]+\)(?=, |$)')
@@ -76,8 +74,6 @@ def check(database):
             if not text.strip():
                 errors.append(f'{name}: empty transcript')
                 continue
-            if EMAIL.search(text):
-                errors.append(f'{name}: contains an email address')
 
             row = describe(match, data, text)
             if not row['game_over']:

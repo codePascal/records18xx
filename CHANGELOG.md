@@ -21,7 +21,7 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 
 - Index and checksum of the database with each release.
-- Check of the database before a release, e.g., for email addresses.
+- Check of the database before a release, e.g., for misnamed or empty files.
 - Workflows to run the tests and to publish a release.
 
 ### Changed

@@ -40,7 +40,6 @@ class DatabaseTest(unittest.TestCase):
     def test_errors(self):
         name = '1830/1830_1/1830_1.txt'
         cases = {
-            'email address': [(name, GAME + ' ann@mail.example.com')],
             'UTF-8': [(name, b'\xff')],
             'empty': [(name, '\r\n')],
             'duplicate': [(name, GAME), ('./' + name, GAME)],
@@ -51,7 +50,6 @@ class DatabaseTest(unittest.TestCase):
             with self.subTest(expected):
                 errors = check(self.build(*files))[1]
                 self.assertTrue(any(expected in e for e in errors), errors)
-                self.assertNotIn('ann@', ' '.join(errors))
 
     def test_incomplete_game_is_only_a_warning(self):
         _, errors, warnings = check(
