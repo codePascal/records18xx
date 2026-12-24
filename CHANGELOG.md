@@ -16,6 +16,28 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
+## [2.0.0] - 2026-12-24
+
+### Added
+
+- Index and checksum of the database with each release.
+- Check of the database before a release, e.g., for misnamed or empty files.
+- Workflows to run the tests and to publish a release.
+
+### Changed
+
+- The database is published via GitHub Releases.
+
+### Removed
+
+- `database.tar.gz` from the repository.
+
+### Fixed
+
+- `update_stats.py` works from any folder, with or without leading `./` in the
+  tarball, and removes badges of games that are no longer in the database.
+- Database structure in README.md.
+
 ## [1.0.0] - 2025-11-11
 
 ### Added
