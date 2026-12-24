@@ -77,16 +77,18 @@ Transcript names follow a consistent naming convention:
 Publishing a release
 --------------------
 
-1. Update `CHANGELOG.md` on `main`.
-2. Create a [new release](https://github.com/codePascal/records18xx/releases/new)
+1. Copy the new `database.tar.gz` into the repository folder (it is ignored by
+   git) and check it, then update the badges:
+
+   ```bash
+   python check_database.py
+   python update_stats.py
+   ```
+
+2. Update `CHANGELOG.md` and merge it to `main` together with the badges.
+3. Create a [new release](https://github.com/codePascal/records18xx/releases/new)
    with a new tag, attach `database.tar.gz` and save it as **draft**.
-3. Run the [Release workflow](https://github.com/codePascal/records18xx/actions/workflows/release.yml)
-   with that tag. It checks the tarball, attaches the index and the checksum,
-   updates the badges and publishes the release. If the check fails, the
-   release remains a draft.
-
-The check can be run locally as well:
-
-```bash
-python check_database.py path/to/database.tar.gz
-```
+4. Run the [Release workflow](https://github.com/codePascal/records18xx/actions/workflows/release.yml)
+   with that tag. It checks the tarball and the badges, attaches the index and
+   the checksum and publishes the release. If a check fails, the release remains
+   a draft.
