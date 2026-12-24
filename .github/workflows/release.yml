@@ -1,5 +1,6 @@
 # Checks the database.tar.gz attached to a draft release and the badges on main,
-# adds the index and the checksum and publishes the release.
+# and adds the index and the checksum. Publishing creates the tag, which only
+# admins are allowed to do, so the release remains a draft.
 name: Release
 
 on:
@@ -50,5 +51,5 @@ jobs:
           sha256sum database.tar.gz > database.tar.gz.sha256
           gh release upload "$TAG" index.csv database.tar.gz.sha256 --clobber
 
-      - name: Publish the release
-        run: gh release edit "$TAG" --draft=false --latest
+      - name: Point to the draft release
+        run: echo "::notice::$TAG is ready, publish the draft at $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/releases"
